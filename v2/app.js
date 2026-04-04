@@ -291,9 +291,10 @@ function renderBoard() {
       const pawns = div.querySelector('.pawns');
       game.players.forEach(p => {
         if (p.position === sqNum) {
-          const dot = document.createElement('div');
+          const dot = document.createElement('span');
           dot.className = 'pawn-dot';
-          dot.style.background = p.colorRaw;
+          dot.style.color = p.colorRaw;
+          dot.textContent = '\u265E';
           pawns.appendChild(dot);
         }
       });
