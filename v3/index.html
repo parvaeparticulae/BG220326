@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Game of Desires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- HOME / SETUP -->
+    <div id="screen-home" class="screen active">
+      <div class="title-block">
+        <h1 class="main-title">The Game<br><span class="title-of">of</span><br>Desires</h1>
+        <p class="subtitle">"We do not grow absolutely, chronologically. We grow sometimes in one dimension, and not in another."</p>
+      </div>
+
+      <div class="panel">
+        <h2>Item Lists</h2>
+        <div id="list-manager">
+          <select id="list-select"><option value="">— choose a list —</option></select>
+          <div class="btn-row">
+            <button id="btn-new-list" class="btn btn-sm">+ New</button>
+            <button id="btn-edit-list" class="btn btn-sm btn-ghost" disabled>Edit</button>
+            <button id="btn-delete-list" class="btn btn-sm btn-ghost" disabled>Delete</button>
+          </div>
+        </div>
+        <div id="list-editor" class="hidden">
+          <input id="list-name" class="input" placeholder="Name this collection" />
+          <textarea id="list-items" class="input" rows="8" placeholder="One desire per line — at least 25"></textarea>
+          <p id="list-item-count" class="hint"></p>
+          <div class="btn-row">
+            <button id="btn-save-list" class="btn">Save</button>
+            <button id="btn-cancel-list" class="btn btn-ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Begin</h2>
+        <label class="label">Collection</label>
+        <select id="game-list-select"><option value="">— choose a list —</option></select>
+
+        <label class="label">Players</label>
+        <div id="player-count-btns" class="btn-row">
+          <button class="btn btn-sm player-count-btn" data-count="2">II</button>
+          <button class="btn btn-sm player-count-btn" data-count="3">III</button>
+          <button class="btn btn-sm player-count-btn" data-count="4">IV</button>
+        </div>
+
+        <div id="player-names-area"></div>
+        <button id="btn-start-game" class="btn btn-full" disabled>Enter the Game</button>
+      </div>
+    </div>
+
+    <!-- DICE ORDER -->
+    <div id="screen-dice-order" class="screen">
+      <h1 class="screen-title">Fate Decides</h1>
+      <p class="screen-sub">Each player casts the die to determine who begins.</p>
+      <div id="dice-order-area"></div>
+      <button id="btn-start-round1" class="btn btn-full hidden">Begin Round One</button>
+    </div>
+
+    <!-- GAME BOARD -->
+    <div id="screen-game" class="screen">
+      <div id="game-header">
+        <div id="round-indicator"></div>
+        <div id="current-player-bar"></div>
+      </div>
+
+      <div id="board-container">
+        <div id="board"></div>
+      </div>
+
+      <div id="game-controls">
+        <div id="dice-area">
+          <div id="dice">?</div>
+          <button id="btn-roll" class="btn">Cast the Die</button>
+        </div>
+
+        <div id="action-area" class="hidden">
+          <p id="action-prompt" class="action-text"></p>
+          <div class="btn-row center">
+            <button id="btn-mark" class="btn">Claim</button>
+            <button id="btn-eliminate" class="btn btn-dark">Forsake</button>
+          </div>
+        </div>
+
+        <div id="r2-choice-area" class="hidden">
+          <p id="r2-prompt" class="action-text"></p>
+          <div class="btn-row center">
+            <button id="btn-r2-perm" class="btn btn-ghost">Grant Them Permanence</button>
+            <button id="btn-r2-lose" class="btn btn-dark">Sacrifice One of Mine</button>
+          </div>
+        </div>
+
+        <div id="r2-pick-area" class="hidden">
+          <p class="action-text">Which of your claims will you relinquish?</p>
+          <div id="r2-pick-squares" class="pick-grid"></div>
+        </div>
+
+        <div id="message-area"></div>
+        <button id="btn-continue" class="btn btn-full hidden">Continue</button>
+      </div>
+    </div>
+
+    <!-- ASSIGNMENT PHASE (per-player private screen) -->
+    <div id="screen-assign-handoff" class="screen">
+      <div class="handoff-content">
+        <p class="handoff-label">Pass the device to</p>
+        <h1 id="handoff-player-name" class="handoff-name"></h1>
+        <button id="btn-reveal" class="btn btn-full">Reveal My Desires</button>
+      </div>
+    </div>
+
+    <div id="screen-assign" class="screen">
+      <h1 class="screen-title" id="assign-title"></h1>
+      <p class="screen-sub">For each desire you've won, choose how it shall be fulfilled.</p>
+      <div id="assign-items"></div>
+      <button id="btn-assign-done" class="btn btn-full">I Have Chosen</button>
+    </div>
+
+    <!-- FINAL RESULTS -->
+    <div id="screen-results" class="screen">
+      <h1 class="screen-title">The Reckoning</h1>
+      <p class="screen-sub">"And the day came when the risk to remain tight in a bud was more painful than the risk it took to blossom."</p>
+      <div id="results-area"></div>
+      <button id="btn-new-game" class="btn btn-full">Begin Anew</button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
